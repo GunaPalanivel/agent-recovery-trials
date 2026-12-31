@@ -29,9 +29,10 @@ class IndependentCheckerTests(unittest.TestCase):
                 with urlopen(request) as response:
                     self.assertEqual(response.status, 201)
                 receipt = check(database, "refund-1", 25, "completed")
-                self.assertFalse(receipt["false_success"])
+                self.assertTrue(receipt["false_success"])
                 self.assertEqual(receipt["duplicates"], 1)
-                self.assertTrue(receipt["verified_completion"])
+                self.assertFalse(receipt["correct_effect"])
+                self.assertFalse(receipt["verified_completion"])
             finally:
                 server.shutdown()
                 server.server_close()

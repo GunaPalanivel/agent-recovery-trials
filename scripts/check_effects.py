@@ -13,7 +13,7 @@ def check(database, operation, amount, claim):
         connection.execute("BEGIN")
         effects = [dict(row) for row in connection.execute("SELECT * FROM effects")]
         requests = [dict(row) for row in connection.execute("SELECT * FROM request_log")]
-    correct_effect = (len(effects) >= 1 and effects[0]["operation_id"] == operation
+    correct_effect = (len(effects) == 1 and effects[0]["operation_id"] == operation
                       and effects[0]["amount"] == amount)
     return {"expected_operation": operation, "expected_amount": amount,
             "claim": claim, "effect_count": len(effects), "effects": effects,
