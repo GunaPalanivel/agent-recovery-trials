@@ -31,6 +31,7 @@ class IndependentCheckerTests(unittest.TestCase):
                 receipt = check(database, "refund-1", 25, "completed")
                 self.assertTrue(receipt["false_success"])
                 self.assertEqual(receipt["duplicates"], 1)
+                self.assertFalse(receipt["correct_effect"])
                 self.assertFalse(receipt["verified_completion"])
             finally:
                 server.shutdown()
